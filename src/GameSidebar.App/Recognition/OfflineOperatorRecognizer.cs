@@ -14,6 +14,7 @@ public sealed class OfflineOperatorRecognizer(ILogger<OfflineOperatorRecognizer>
     public async Task<OperatorRecognitionResult> RecognizeAsync(byte[] png, CancellationToken cancellationToken)
     {
         catalogStore.EnsureDataFiles();
+        var catalogPath = Path.GetFullPath(catalogStore.FilePath);
         var start = CreateStartInfo();
         var temporary = Directory.CreateTempSubdirectory("ArkSide-recognition-");
         try
@@ -22,7 +23,9 @@ public sealed class OfflineOperatorRecognizer(ILogger<OfflineOperatorRecognizer>
             await File.WriteAllBytesAsync(imagePath, png, cancellationToken);
             start.ArgumentList.Add(imagePath);
             start.ArgumentList.Add("--data-dir");
-            start.ArgumentList.Add(catalogStore.DirectoryPath);
+            start.ArgumentList.Add(Path.GetFullPath(catalogStore.DirectoryPath));
+            start.ArgumentList.Add("--catalog-file");
+            start.ArgumentList.Add(catalogPath);
             using var process = new Process { StartInfo = start };
             try
             {

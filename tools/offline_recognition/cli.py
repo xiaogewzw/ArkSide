@@ -14,6 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description="离线识别禁用盟约并筛选干员")
     parser.add_argument("image", type=Path)
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA)
+    parser.add_argument("--catalog-file", type=Path, help="使用指定干员数据文件")
     parser.add_argument("--models-dir", type=Path)
     parser.add_argument("--output", type=Path, help="额外保存结果 JSON")
     parser.add_argument("--evidence-dir", type=Path, help="保存文字坐标、颜色判断及标注图")
@@ -22,7 +23,7 @@ def main():
     try:
         from .vision import Recognizer, read_image, save_image
 
-        engine = Recognizer(args.data_dir, args.models_dir)
+        engine = Recognizer(args.data_dir, args.models_dir, catalog_file=args.catalog_file)
         recognition = engine.recognize(read_image(args.image))
         if args.output:
             write_json(args.output, recognition.result)

@@ -20,6 +20,7 @@ public sealed class OperatorImportWindow : Window
     private readonly TextBlock _statistics = Label("");
     private readonly TextBlock _fileName = Label("");
     private readonly TextBlock _details = Label("");
+    private readonly SelectableTextBlock _catalogPath = new() { TextWrapping = TextWrapping.Wrap, FontSize = 12 };
     private readonly ProgressBar _progress = new() { IsIndeterminate = true, Height = 3 };
     private readonly Image _preview = new() { MaxHeight = 190, Stretch = Stretch.Uniform };
     private byte[]? _previewBytes;
@@ -58,7 +59,7 @@ public sealed class OperatorImportWindow : Window
         var diagnostics = new StackPanel { Spacing = 8 };
         diagnostics.Children.Add(_details);
         diagnostics.Children.Add(Label("标签文件（修改后重新读取）："));
-        diagnostics.Children.Add(new SelectableTextBlock { Text = model.CatalogPath, TextWrapping = TextWrapping.Wrap, FontSize = 12 });
+        diagnostics.Children.Add(_catalogPath);
         diagnostics.Children.Add(_reload);
         body.Children.Add(new Expander { Header = "数据与识别详情", Content = diagnostics, HorizontalAlignment = HorizontalAlignment.Stretch });
         var scroll = new ScrollViewer { Content = body, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
@@ -95,6 +96,7 @@ public sealed class OperatorImportWindow : Window
         _reload.IsEnabled = !_model.IsBusy;
         _cancel.IsVisible = _progress.IsVisible = _model.IsBusy;
         _status.Text = _model.Status;
+        _catalogPath.Text = _model.CatalogPath;
         _statistics.Text = _model.Result is { } r
             ? $"干员库 {r.TotalOperators} 人 · 可用 {r.AvailableOperators} 人 · 禁用 {r.DisabledOperators.Count} 人" : "";
         _fileName.Text = _model.FileName;

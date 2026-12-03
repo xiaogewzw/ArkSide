@@ -18,8 +18,11 @@ Assert-Success
 Get-ChildItem $OutputDirectory -Recurse -Filter *.pdb | Remove-Item
 $macNative = Join-Path $OutputDirectory 'runtimes/osx-arm64'
 if (Test-Path $macNative) { Remove-Item $macNative -Recurse -Force }
-foreach ($required in @('ArkSide.exe', 'ArkSide.dll', 'recognition/worker/ArkSide.Recognition.exe', 'recognition/data/干员详细信息.json', 'recognition/data/干员禁用规则.json', 'runtimes/win-x64/native/MaaFramework.dll', 'runtimes/win-x64/native/MaaWin32ControlUnit.dll')) {
+foreach ($required in @('ArkSide.exe', 'ArkSide.dll', 'recognition/worker/ArkSide.Recognition.exe', 'recognition/data/干员禁用规则.json', 'runtimes/win-x64/native/MaaFramework.dll', 'runtimes/win-x64/native/MaaWin32ControlUnit.dll')) {
     if (!(Test-Path (Join-Path $OutputDirectory $required))) { throw "缺少发布文件：$required" }
+}
+if (!(Get-ChildItem (Join-Path $OutputDirectory 'recognition/data') -File -Filter '干员详细数据??-??-??.json')) {
+    throw "缺少按日期归档的内置干员详细数据"
 }
 foreach ($excluded in @('GameSidebar.App.exe', 'recognition/python', 'target-game.example.json')) {
     if (Test-Path (Join-Path $OutputDirectory $excluded)) { throw "发现开发文件：$excluded" }

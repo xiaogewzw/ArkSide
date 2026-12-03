@@ -1,7 +1,9 @@
 """Data validation and deterministic operator selection, independent of OCR/Qt."""
 
+from datetime import date
 import json
 from pathlib import Path
+import re
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -13,10 +15,31 @@ class RecognitionError(ValueError):
     """The input cannot produce a sufficiently reliable selection."""
 
 
-def load_data(directory=DEFAULT_DATA):
+def resolve_catalog_path(directory):
     directory = Path(directory)
-    options = json.loads((directory / "干员禁用规则.json").read_text(encoding="utf-8"))["covenantOptions"]
-    operators = json.loads((directory / "干员详细信息.json").read_text(encoding="utf-8"))["operators"]
+    legacy = directory / "干员详细信息.json"
+    for prefix in ("干员详细数据", "干员详细信息"):
+        if prefix == "干员详细信息" and legacy.is_file():
+            return legacy
+        dated = []
+        for path in directory.glob(f"{prefix}*.json"):
+            match = re.fullmatch(rf"{prefix}([0-9]{{2}}-[0-9]{{2}}-[0-9]{{2}})\.json", path.name)
+            if not match or not path.is_file():
+                continue
+            try:
+                dated.append((date.fromisoformat("20" + match[1]), path))
+            except ValueError:
+                continue
+        if dated:
+            return max(dated)[1]
+    return legacy
+
+
+def load_data(directory=DEFAULT_DATA, catalog_file=None):
+    directory = Path(directory)
+    options = json.loads((directory / "干员禁用规则.json").read_text(encoding="utf-8-sig"))["covenantOptions"]
+    catalog_path = Path(catalog_file) if catalog_file is not None else resolve_catalog_path(directory)
+    operators = json.loads(catalog_path.read_text(encoding="utf-8-sig"))["operators"]
     names = [name for kind in KINDS for name in options[kind]]
     if not names or len(names) != len(set(names)):
         raise RecognitionError("盟约名称为空或重复")

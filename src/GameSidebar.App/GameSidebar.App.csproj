@@ -33,7 +33,8 @@
     <Content Include="../../assets/profiles/*.json" Link="profiles/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/target-game.example.json" Link="target-game.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../tools/offline_recognition/__init__.py;../../tools/offline_recognition/cli.py;../../tools/offline_recognition/domain.py;../../tools/offline_recognition/vision.py" Link="recognition/python/tools/offline_recognition/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="../../干员数据/干员详细信息.json;../../干员数据/干员禁用规则.json" Link="recognition/data/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../干员数据/干员详细数据*.json" Link="recognition/data/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../干员数据/干员禁用规则.json" Link="recognition/data/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../干员数据/干员头像/*.png" Link="recognition/data/portraits/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup Condition="'$(ArkSideProduction)' == 'true'">

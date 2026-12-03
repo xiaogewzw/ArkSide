@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from .domain import ROOT, select_operators, write_json
+from .domain import ROOT, resolve_catalog_path, select_operators, write_json
 
 
 def main():
@@ -19,10 +19,11 @@ def main():
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     bundled = app_dir / "recognition/data"
-    names = ("干员详细信息.json", "干员禁用规则.json")
-    before = {name: hashlib.sha256((bundled / name).read_bytes()).hexdigest() for name in names}
-    roster = json.loads((bundled / names[0]).read_text(encoding="utf-8"))
-    rules = json.loads((bundled / names[1]).read_text(encoding="utf-8"))
+    default_catalog = resolve_catalog_path(bundled)
+    rules_name = "干员禁用规则.json"
+    before = {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in bundled.glob("*.json")}
+    roster = json.loads(default_catalog.read_text(encoding="utf-8"))
+    rules = json.loads((bundled / rules_name).read_text(encoding="utf-8"))
     baseline = json.loads((ROOT / "干员数据/识别测试/识别结果.json").read_text(encoding="utf-8"))
     # A different roster size detects accidental use of the bundled JSON by
     # either the C# catalog or the actual frozen OCR worker.
@@ -34,15 +35,15 @@ def main():
     write_json(expected_path, expected)
     with TemporaryDirectory(prefix="ArkSide 外部配置 ") as temporary:
         external = Path(temporary) / "recognition/data"
-        external.mkdir(parents=True)
-        write_json(external / names[0], roster)
-        custom = (external / names[0]).read_bytes()
+        selected = external / "imports" / "外部自定义数据.json"
+        write_json(selected, roster)
+        custom = selected.read_bytes()
         # Leave the rules missing, so this also exercises first-run seeding.
         service_report = output_dir / "service.json"
         subprocess.run([
             "dotnet", "run", "--project", "tools/GameSidebar.RecognitionCheck/GameSidebar.RecognitionCheck.csproj",
             "-c", "Release", f"-p:RecognitionAppDirectory={app_dir}", "--",
-            "--data-dir", str(external), str(app_dir), str(service_report),
+            "--data-dir", str(external), "--catalog", selected.name, str(app_dir), str(service_report),
             str(ROOT / "干员数据/识别测试/测试截图.png"), str(expected_path),
         ], cwd=ROOT, check=True)
         report = json.loads(service_report.read_text(encoding="utf-8-sig"))
@@ -51,10 +52,10 @@ def main():
                 and report["catalog_operators"] == len(roster["operators"]),
             "custom_tags_loaded": report["catalog_tags"] == ["外部配置验证"],
             "portraits_from_bundle": report["portraits_from_bundle"],
-            "custom_json_preserved": (external / names[0]).read_bytes() == custom,
-            "missing_rules_seeded": (external / names[1]).read_bytes() == (bundled / names[1]).read_bytes(),
-            "bundle_json_unchanged": all(hashlib.sha256((bundled / name).read_bytes()).hexdigest() == before[name]
-                                         for name in names),
+            "custom_json_preserved": selected.read_bytes() == custom,
+            "missing_rules_seeded": (external / rules_name).read_bytes() == (bundled / rules_name).read_bytes(),
+            "bundle_json_unchanged": all(hashlib.sha256(path.read_bytes()).hexdigest() == digest
+                                         for path, digest in before.items()),
         }
     result = {"passed": all(checks.values()), "checks": checks}
     write_json(output_dir / "verification.json", result)

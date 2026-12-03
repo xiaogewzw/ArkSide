@@ -26,7 +26,7 @@ public sealed class OperatorImportViewModel(IOperatorRecognizer recognizer, Oper
     public OperatorFailure Failure { get; private set; }
     private enum ImportStage { Catalog, Capture, Recognition }
     public string FileName { get; private set; } = "尚未导入截图";
-    public string CatalogPath => store.FilePath;
+    public string CatalogPath => Catalog?.FilePath ?? store.DirectoryPath;
     public string PortraitDirectory => store.PortraitDirectory;
     public byte[]? Screenshot { get; private set; }
     public bool IsBusy { get; private set; }

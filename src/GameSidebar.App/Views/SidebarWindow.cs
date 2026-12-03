@@ -7,6 +7,7 @@ using Avalonia.Layout;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
+using GameSidebar.App.Storage;
 using GameSidebar.App.ViewModels;
 using GameSidebar.Application.Sessions;
 using GameSidebar.Core.Geometry;
@@ -34,7 +35,7 @@ public sealed class SidebarWindow : Window
     private bool _wasBound;
     public SidebarViewModel ViewModel { get; }
     public SidebarWindow(SidebarViewModel viewModel, GameSessionManager sessions,
-        Func<Task> searchAgain)
+        OperatorCatalogStore catalogStore, Func<Task> searchAgain, bool followGameWindow = true)
     {
         ViewModel = viewModel; _sessions = sessions;
         DataContext = viewModel;
@@ -64,8 +65,17 @@ public sealed class SidebarWindow : Window
         Grid.SetColumn(title, 1); header.Children.Add(title);
         var clear = Button("清空数据", nameof(SidebarViewModel.ClearRecognitionCommand));
         clear.Margin = new Thickness(0);
-        clear.HorizontalAlignment = HorizontalAlignment.Left;
-        var recommendations = new OperatorRecommendationControls(viewModel.Recommendations, "", clear,
+        var operatorData = new Button { Content = "更换数据" };
+        operatorData.Bind(IsEnabledProperty, new Binding(nameof(SidebarViewModel.IsRecognizing))
+            { Converter = new InvertBooleanConverter() });
+        operatorData.Click += async (_, _) =>
+        {
+            var dialog = new OperatorDataWindow(catalogStore, viewModel.Recommendations.ReloadCatalog);
+            await dialog.ShowDialog(this);
+        };
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5,
+            Children = { clear, operatorData } };
+        var recommendations = new OperatorRecommendationControls(viewModel.Recommendations, "", actions,
             showDisabledNotes: false);
         var content = new Grid { RowDefinitions = new("*,Auto"), RowSpacing = 8 };
         var body = new StackPanel { Spacing = 12 };
@@ -184,11 +194,11 @@ public sealed class SidebarWindow : Window
             viewModel.PropertyChanged -= OnViewModelChanged;
             recommendations.Dispose();
         };
-        _sessions.Updated += OnSession;
+        if (followGameWindow) _sessions.Updated += OnSession;
         Opened += (_, _) =>
         {
             _hasOpened = true;
-            OnSession(_sessions.Current);
+            if (followGameWindow) OnSession(_sessions.Current);
         };
     }
     private Button CreateArrowButton(bool expand)

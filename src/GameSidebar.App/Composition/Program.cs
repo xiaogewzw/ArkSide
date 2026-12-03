@@ -66,13 +66,9 @@ internal static class Program
         else builder.Services.AddSingleton<IGameCaptureBackend, MaaCaptureBackend>();
         builder.Services.AddSingleton<CaptureCoordinator>();
         builder.Services.AddSingleton<IOperatorRecognizer, OfflineOperatorRecognizer>();
-#if ARKSIDE_PRODUCTION
         builder.Services.AddSingleton(_ => new OperatorCatalogStore(
             Path.Combine(settings.DirectoryPath, "recognition", "data"),
             Path.Combine(AppContext.BaseDirectory, "recognition", "data")));
-#else
-        builder.Services.AddSingleton(_ => new OperatorCatalogStore());
-#endif
         builder.Services.AddTransient<OperatorImportViewModel>();
 #if !ARKSIDE_PRODUCTION
         builder.Services.AddTransient<OperatorImportWindow>();
@@ -133,7 +129,9 @@ public sealed class SidebarApplication : Avalonia.Application
             void OpenSettings() { window.Show(); window.Activate(); }
 #endif
             var sidebar = new SidebarWindow(Program.Host.Services.GetRequiredService<SidebarViewModel>(),
-                Program.Host.Services.GetRequiredService<GameSessionManager>(), viewModel.SearchAgainAsync);
+                Program.Host.Services.GetRequiredService<GameSessionManager>(),
+                Program.Host.Services.GetRequiredService<OperatorCatalogStore>(), viewModel.SearchAgainAsync,
+                followGameWindow: !viewModel.IsDemo);
             sidebar.Opened += async (_, _) =>
             {
                 await viewModel.InitializeAsync();
