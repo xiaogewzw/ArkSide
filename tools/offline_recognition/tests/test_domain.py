@@ -1,6 +1,8 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
-from ..domain import RecognitionError, is_disabled, load_data, select_operators
+from ..domain import DEFAULT_DATA, RecognitionError, is_disabled, load_data, resolve_catalog_path, select_operators
 
 
 class RuleTests(unittest.TestCase):
@@ -35,6 +37,25 @@ class RuleTests(unittest.TestCase):
 
     def test_operator_data_is_valid_and_complete(self):
         options, operators = load_data()
-        self.assertEqual(len(operators), 141)
+        self.assertEqual(len(operators), 142)
         self.assertEqual(len(options["mainCovenant"]), 10)
         self.assertEqual(len(options["viceCovenant"]), 16)
+
+    def test_archive_resolution_uses_the_latest_valid_filename_date(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            latest = root / "干员详细数据26-12-02.json"
+            for path in (latest, root / "干员详细数据26-11-08.json", root / "干员详细数据99-99-99.json",
+                         root / "干员详细信息.json"):
+                path.touch()
+            self.assertEqual(resolve_catalog_path(root), latest)
+
+    def test_explicit_catalog_overrides_the_default_and_accepts_utf8_bom(self):
+        archived = DEFAULT_DATA / "干员详细数据26-11-08.json"
+        with TemporaryDirectory() as folder:
+            custom = Path(folder) / "选中的自定义数据.JSON"
+            custom.write_bytes(b"\xef\xbb\xbf" + archived.read_bytes())
+            _, selected = load_data(DEFAULT_DATA, catalog_file=custom)
+            _, default = load_data(DEFAULT_DATA)
+            self.assertEqual(len(selected), 141)
+            self.assertEqual(len(default), 142)

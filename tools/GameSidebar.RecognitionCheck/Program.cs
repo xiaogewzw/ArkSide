@@ -5,14 +5,20 @@ using GameSidebar.App.Storage;
 using Microsoft.Extensions.Logging.Abstractions;
 
 string? dataDirectory = null;
+string? selectedCatalog = null;
 if (args.Length >= 2 && args[0] == "--data-dir")
 {
     dataDirectory = Path.GetFullPath(args[1]);
     args = args[2..];
 }
+if (dataDirectory is not null && args.Length >= 2 && args[0] == "--catalog")
+{
+    selectedCatalog = args[1];
+    args = args[2..];
+}
 if (args.Length < 4 || args.Length % 2 != 0)
 {
-    Console.Error.WriteLine("用法：RecognitionCheck [--data-dir 外部数据目录] 主程序目录 报告路径 截图1 预期JSON1 [截图2 预期JSON2 ...]");
+    Console.Error.WriteLine("用法：RecognitionCheck [--data-dir 外部数据目录 [--catalog 文件名]] 主程序目录 报告路径 截图1 预期JSON1 [截图2 预期JSON2 ...]");
     return 2;
 }
 
@@ -25,6 +31,7 @@ if (Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory) != appDirectory)
 var bundledDirectory = Path.Combine(appDirectory, "recognition", "data");
 var store = dataDirectory is null ? new OperatorCatalogStore(bundledDirectory)
     : new OperatorCatalogStore(dataDirectory, bundledDirectory);
+if (selectedCatalog is not null) store.SelectCatalog(selectedCatalog);
 var catalog = store.Load();
 var recognizer = new OfflineOperatorRecognizer(NullLogger<OfflineOperatorRecognizer>.Instance, store);
 var records = new List<object>();

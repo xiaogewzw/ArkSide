@@ -1,4 +1,5 @@
 {
+    "updatedAt": "2026.12.02",
     "allowedTags": ["输出核心", "叠层核心"],
     "operators":[
         {
@@ -50,7 +51,9 @@
             "mainCovenant": [
                 "阿戈尔"
             ],
-            "viceCovenant": [],
+            "viceCovenant": [
+                "不屈"
+            ],
             "rank": 1
         },
         {
@@ -125,7 +128,8 @@
             "portrait": "头像_卡达.png",
             "mainCovenant": [],
             "viceCovenant": [
-                "奥术"
+                "奥术",
+                "灵巧"
             ],
             "rank": 1
         },
@@ -187,7 +191,9 @@
             "mainCovenant": [
                 "炎"
             ],
-            "viceCovenant": [],
+            "viceCovenant": [
+                "坚守"
+            ],
             "rank": 1
         },
         {
@@ -222,7 +228,8 @@
             "portrait": "头像_陨星.png",
             "mainCovenant": [],
             "viceCovenant": [
-                "迅捷"
+                "迅捷",
+                "灵巧"
             ],
             "rank": 1
         },
@@ -235,7 +242,9 @@
             "mainCovenant": [
                 "叙拉古"
             ],
-            "viceCovenant": [],
+            "viceCovenant": [
+                "独行"
+            ],
             "rank": 1
         },
         {
@@ -255,13 +264,17 @@
         {
             "id": "021",
             "name": "折光",
-            "tag": [],
+            "tag": [
+                "叠层核心"
+            ],
             "tagCovenants": {},
             "portrait": "头像_折光.png",
             "mainCovenant": [
                 "莱塔尼亚"
             ],
-            "viceCovenant": [],
+            "viceCovenant": [
+                "精准"
+            ],
             "rank": 2
         },
         {
@@ -279,7 +292,9 @@
         {
             "id": "023",
             "name": "泡泡",
-            "tag": [],
+            "tag": [
+                "叠层核心"
+            ],
             "tagCovenants": {},
             "portrait": "头像_泡泡.png",
             "mainCovenant": [
@@ -408,7 +423,9 @@
         {
             "id": "032",
             "name": "蛇屠箱",
-            "tag": [],
+            "tag": [
+                "叠层核心"
+            ],
             "tagCovenants": {},
             "portrait": "头像_蛇屠箱.png",
             "mainCovenant": [],
@@ -482,18 +499,6 @@
             "rank": 2
         },
         {
-            "id": "038",
-            "name": "矩",
-            "tag": [],
-            "tagCovenants": {},
-            "portrait": "头像_矩.png",
-            "mainCovenant": [
-                "炎"
-            ],
-            "viceCovenant": [],
-            "rank": 2
-        },
-        {
             "id": "039",
             "name": "星极",
             "tag": [],
@@ -528,7 +533,9 @@
             "mainCovenant": [
                 "乌萨斯"
             ],
-            "viceCovenant": [],
+            "viceCovenant": [
+                "奥术"
+            ],
             "rank": 2
         },
         {
@@ -551,14 +558,17 @@
             "portrait": "头像_星源.png",
             "mainCovenant": [],
             "viceCovenant": [
-                "助力"
+                "助力",
+                "奇迹"
             ],
             "rank": 2
         },
         {
             "id": "044",
             "name": "安哲拉",
-            "tag": [],
+            "tag": [
+                "叠层核心"
+            ],
             "tagCovenants": {},
             "portrait": "头像_安哲拉.png",
             "mainCovenant": [
@@ -622,7 +632,7 @@
                 "伊比利亚"
             ],
             "viceCovenant": [
-                "不屈"
+                "灵巧"
             ],
             "rank": 3
         },
@@ -692,7 +702,8 @@
                 "谢拉格"
             ],
             "viceCovenant": [
-                "协防干员"
+                "协防干员",
+                "迅捷"
             ],
             "rank": 3
         },
@@ -757,7 +768,9 @@
         {
             "id": "058",
             "name": "伺夜",
-            "tag": [],
+            "tag": [
+                "叠层核心"
+            ],
             "tagCovenants": {},
             "portrait": "头像_伺夜.png",
             "mainCovenant": [
@@ -836,18 +849,6 @@
                 "坚守",
                 "助力"
             ],
-            "rank": 3
-        },
-        {
-            "id": "064",
-            "name": "乌有",
-            "tag": [],
-            "tagCovenants": {},
-            "portrait": "头像_乌有.png",
-            "mainCovenant": [
-                "炎"
-            ],
-            "viceCovenant": [],
             "rank": 3
         },
         {
@@ -936,17 +937,13 @@
         {
             "id": "071",
             "name": "黑键",
-            "tag": [
-                "叠层核心"
-            ],
+            "tag": [],
             "tagCovenants": {},
             "portrait": "头像_黑键.png",
             "mainCovenant": [
                 "莱塔尼亚"
             ],
-            "viceCovenant": [
-                "精准"
-            ],
+            "viceCovenant": [],
             "rank": 4
         },
         {
@@ -988,9 +985,7 @@
             "mainCovenant": [
                 "乌萨斯"
             ],
-            "viceCovenant": [
-                "奥术"
-            ],
+            "viceCovenant": [],
             "rank": 4
         },
         {
@@ -1032,9 +1027,7 @@
             "mainCovenant": [
                 "炎"
             ],
-            "viceCovenant": [
-                "坚守"
-            ],
+            "viceCovenant": [],
             "rank": 4
         },
         {
@@ -1062,9 +1055,7 @@
             "mainCovenant": [
                 "谢拉格"
             ],
-            "viceCovenant": [
-                "迅捷"
-            ],
+            "viceCovenant": [],
             "rank": 4
         },
         {
@@ -1076,9 +1067,7 @@
             "mainCovenant": [
                 "阿戈尔"
             ],
-            "viceCovenant": [
-                "不屈"
-            ],
+            "viceCovenant": [],
             "rank": 4
         },
         {
@@ -1168,7 +1157,9 @@
         {
             "id": "087",
             "name": "W",
-            "tag": [],
+            "tag": [
+                "叠层核心"
+            ],
             "tagCovenants": {},
             "portrait": "头像_W.png",
             "mainCovenant": [],
@@ -1323,7 +1314,9 @@
                 "叠层核心"
             ],
             "tagCovenants": {
-                "叠层核心":["聚合"]
+                "叠层核心": [
+                    "聚合"
+                ]
             },
             "portrait": "头像_纯烬艾雅法拉.png",
             "mainCovenant": [
@@ -1358,13 +1351,17 @@
             "mainCovenant": [
                 "伊比利亚"
             ],
-            "viceCovenant": [],
+            "viceCovenant": [
+                "独行"
+            ],
             "rank": 5
         },
         {
             "id": "101",
             "name": "棘刺",
-            "tag": [],
+            "tag": [
+                "叠层核心"
+            ],
             "tagCovenants": {},
             "portrait": "头像_棘刺.png",
             "mainCovenant": [
@@ -1484,7 +1481,9 @@
             "mainCovenant": [
                 "叙拉古"
             ],
-            "viceCovenant": [],
+            "viceCovenant": [
+                "聚合"
+            ],
             "rank": 5
         },
         {
@@ -1535,7 +1534,9 @@
         {
             "id": "113",
             "name": "隐德来希",
-            "tag": [],
+            "tag": [
+                "叠层核心"
+            ],
             "tagCovenants": {},
             "portrait": "头像_隐德来希.png",
             "mainCovenant": [],
@@ -1564,11 +1565,16 @@
             "tag": [
                 "叠层核心"
             ],
-            "tagCovenants": {},
+            "tagCovenants": {
+                "叠层核心":[
+                    "迅捷"
+                ]
+            },
             "portrait": "头像_溯光星源.png",
             "mainCovenant": [],
             "viceCovenant": [
-                "奥术"
+                "奥术",
+                "迅捷"
             ],
             "rank": 5
         },
@@ -1742,7 +1748,9 @@
             "mainCovenant": [
                 "叙拉古"
             ],
-            "viceCovenant": [],
+            "viceCovenant": [
+                "奥术"
+            ],
             "rank": 6
         },
         {
@@ -1789,7 +1797,9 @@
                 "叠层核心"
             ],
             "tagCovenants": {
-                "叠层核心": ["迅捷"]
+                "叠层核心": [
+                    "迅捷"
+                ]
             },
             "portrait": "头像_妮芙.png",
             "mainCovenant": [],
@@ -1907,7 +1917,8 @@
             "portrait": "头像_蕾缪安.png",
             "mainCovenant": [],
             "viceCovenant": [
-                "精准"
+                "精准",
+                "迅捷"
             ],
             "rank": 6
         },
@@ -1937,6 +1948,44 @@
                 "助力"
             ],
             "rank": 6
+        },
+        {
+            "id": "142",
+            "name": "镜匠",
+            "tag": [],
+            "tagCovenants": {},
+            "portrait": "头像_镜匠.png",
+            "mainCovenant": [],
+            "viceCovenant": [
+                "协防干员"
+            ],
+            "rank": 1
+        },
+        {
+            "id": "143",
+            "name": "截云",
+            "tag": [],
+            "tagCovenants": {},
+            "portrait": "头像_截云.png",
+            "mainCovenant": [
+                "炎"
+            ],
+            "viceCovenant": [
+                "精准"
+            ],
+            "rank": 2
+        },
+        {
+            "id": "144",
+            "name": "诗怀雅",
+            "tag": [],
+            "tagCovenants": {},
+            "portrait": "头像_诗怀雅.png",
+            "mainCovenant": [
+                "炎"
+            ],
+            "viceCovenant": [],
+            "rank": 3
         }
     ]
 }

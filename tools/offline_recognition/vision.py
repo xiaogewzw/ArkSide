@@ -167,8 +167,8 @@ def classify_covenant_color(image, label_box, text_height=None, horizontal_limit
 
 
 class Recognizer:
-    def __init__(self, data_dir=DEFAULT_DATA, models_dir=None):
-        self.options, self.operators = load_data(data_dir)
+    def __init__(self, data_dir=DEFAULT_DATA, models_dir=None, *, catalog_file=None):
+        self.options, self.operators = load_data(data_dir, catalog_file)
         self.name_kind = {name: kind for kind in KINDS for name in self.options[kind]}
         directory = Path(models_dir) if models_dir else Path(rapidocr_onnxruntime.__file__).parent / "models"
         paths = [directory / name for name in MODEL_NAMES]
